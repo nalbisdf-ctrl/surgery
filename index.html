@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>General Surgery – Study Platform</title>
+<title>MedStudy – Medical Study Platform</title>
 <style>
 :root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--muted:#667085;--line:#e3e7ee;--pri:#0f6e6e;--pri2:#e3f2f1;--ok:#1a7f37;--okbg:#e6f4ea;--no:#b42318;--nobg:#fdecea;--warn:#a15c00;--warnbg:#fff4e0;--hl:#fff8d6;--c0:#d9eef6;--c1:#e5e2f7;--c2:#e2f3e5;--c3:#fbe7d9;--c4:#f6e1ea;--c5:#eef0d8}
 [data-theme=dark]{--bg:#12161c;--card:#1b212a;--ink:#e6e9ef;--muted:#98a2b3;--line:#2c3440;--pri:#4fc3b8;--pri2:#1f3533;--ok:#5bd178;--okbg:#17301f;--no:#ff8a80;--nobg:#3a1c1a;--warn:#ffb347;--warnbg:#3a2c12;--hl:#3a3518;--c0:#1d3440;--c1:#2a2744;--c2:#1f3524;--c3:#3d2c1e;--c4:#3a2330;--c5:#33361f}
@@ -229,14 +229,18 @@ h2.ch{margin:0 0 4px;font-size:21px}details.pm{margin-top:8px}details.pm>summary
 .pv-wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}@media(max-width:850px){.pv-wrap{grid-template-columns:1fr}}
 .pv-map .pv-k{cursor:pointer;transition:opacity .15s}.pv-map .pv-k:hover{opacity:.8}.pv-map g.pv-on>*{stroke:#ff9800!important;stroke-width:5!important}.pv-map rect.pv-on{stroke:#ff9800;stroke-width:5}
 .pv-map .pv-t{font-size:13px;font-weight:700;fill:#37474f}.pv-map .pv-lb{font-size:13px;font-weight:700;fill:#ef6c00;cursor:pointer;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}.sw{display:inline-block;width:14px;height:14px;border:1px solid #888;border-radius:3px;vertical-align:-2px;margin-right:4px}.pv-side{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.pv-side h3{margin:0 0 6px}.pv-dx{margin:4px 0 0 16px;padding:0}.pv-dx li{margin:3px 0}.pv-q{font-size:17px}.pv-ok{color:#2e7d32;font-weight:700}.pv-no{color:#c62828;font-weight:700}
+.brand-a{color:var(--ink);text-decoration:none}.brand-sub{font-size:12px;font-weight:500;color:var(--muted);margin-top:2px}
+.nav-g{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:14px 10px 4px;font-weight:700}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;vertical-align:middle;margin-left:6px}.pill.cur{background:var(--pri);color:#fff}.pill.done{background:#2e9d5b22;color:#2e9d5b}
+.card.modcur{border:2px solid var(--pri)}.lc.here{outline:2px solid var(--pri2)}
 </style>
 </head>
 <body>
 <div id="login" class="hidden"></div>
 <div id="shell" class="hidden">
-  <aside id="side"><div class="brand">✚ General <span>Surgery</span></div><nav id="nav"></nav></aside>
+  <aside id="side"><div class="brand">◎ Med<span>Study</span></div><nav id="nav"></nav></aside>
   <div style="-webkit-box-flex:1;-webkit-flex:1;flex:1;min-width:0">
-    <div id="top"><button class="btn sm" data-act="menu">☰ Menu</button> <b id="topTitle">General Surgery</b></div>
+    <div id="top"><button class="btn sm" data-act="menu">☰ Menu</button> <b id="topTitle">MedStudy</b></div>
     <main id="main"><div class="card">Loading…</div></main>
   </div>
 </div>
@@ -3095,8 +3099,9 @@ function mostAct(act, id) {
     }
 }
 /* ---------- Exam pictures (recap) – oral-style, saved to the account ---------- */
-var EXP = null, EXS = { mode: 'grid', order: [], i: 0, open: false, topic: 'all', g: {} };
-var EX_T = { all: 'All', bone: 'Bones & joints', spine: 'Spine & SI joints', uro: 'Kidney & urinary', abd: 'Abdomen & adrenals', pelvis: 'Pelvis & genital', chest: 'Chest', head: 'Head & face' };
+var EXP = null, EXS = { mode: 'grid', order: [], i: 0, open: false, topic: 'all', set: 'imaging', g: {} };
+var EX_SETS = { imaging: '★ Imaging recap (abdomen)', radio: 'Radiology recap', photos: 'Recap photos 25/11', all: 'All sets' };
+var EX_T = { all: 'All', bone: 'Bones & joints', spine: 'Spine & SI joints', uro: 'Kidney & urinary', abd: 'Abdomen, liver & adrenals', dig: 'Digestive tract (barium)', pelvis: 'Pelvis & genital', chest: 'Chest', head: 'Head & face' };
 var EX_P = [['tech', 'Technique'], ['reg', 'Segment / region'], ['pl', 'Plane · window · phase'], ['desc', 'Description (findings)'], ['dx', 'Diagnosis']];
 var EX_LOOK = {
     bone: 'Bone density, cortex, periosteal reaction, matrix, location (epiphysis/metaphysis/diaphysis), joint space, soft tissues',
@@ -3134,7 +3139,7 @@ function expDash() {
         return '';
     return "<p class=\"small\" style=\"margin-top:8px\">\uD83D\uDDBC Exam pictures: <b>".concat(st.ok, "</b> diagnoses right \u00B7 <b>").concat(st.ko, "</b> missed \u00B7 ").concat(st.done, " done").concat(st.avg != null ? " \u00B7 oral-style average <b>".concat(st.avg, "%</b>") : '', " \u00B7 <a href=\"#\" data-act=\"nav\" data-id=\"expics\">open</a></p>");
 }
-function expList() { return EXP.filter(function (e) { return EXS.topic === 'all' || e.t === EXS.topic; }); }
+function expList() { return EXP.filter(function (e) { return (EXS.set === 'all' || (e.set || 'photos') === EXS.set) && (EXS.topic === 'all' || e.t === EXS.topic); }); }
 function vExpics() {
     var base = SUBJ[APP.subj].base;
     if (!EXP) {
@@ -3142,8 +3147,10 @@ function vExpics() {
         return '<div class="card"><p class="muted">Loading…</p></div>';
     }
     var M = expDoc().m, L = expList(), st = expStats(), ko = L.filter(function (e) { return M[e.n] && M[e.n].d === 0; }).length;
-    var cnt = function (k) { return k === 'all' ? EXP.length : EXP.filter(function (e) { return e.t === k; }).length; };
-    var head = "<div class=\"page-h\"><h1>\uD83D\uDDBC Exam pictures</h1><p class=\"muted\">".concat(EXP.length, " images from the recap, answered like at the oral: technique \u2192 segment \u2192 plane/window \u2192 description \u2192 diagnosis.</p></div>\n  <div class=\"card\"><div class=\"ex-chips\">").concat(Object.keys(EX_T).map(function (k) { return "<button class=\"chip".concat(EXS.topic === k ? ' on' : '', "\" data-act=\"exTopic\" data-id=\"").concat(k, "\">").concat(EX_T[k], " <span class=\"muted\">").concat(cnt(k), "</span></button>"); }).join(''), "</div>\n  <div class=\"ex-top\"><div class=\"small\"><span class=\"tag ok\">\u2713 ").concat(st.ok, " right</span> <span class=\"tag no\">\u2717 ").concat(st.ko, " missed</span> <span class=\"muted\">\u00B7 ").concat(EXP.length - st.done, " not done").concat(st.avg != null ? " \u00B7 average ".concat(st.avg, "%") : '', " ").concat(S.guest ? '· guest mode: not saved' : '· saved to your account', "</span></div>\n  <div class=\"row\"><button class=\"btn primary\" data-act=\"exStart\" data-id=\"all\">\u25B6 Quiz \u2013 random (").concat(L.length, ")</button>").concat(ko ? "<button class=\"btn\" data-act=\"exStart\" data-id=\"missed\">Redo the ".concat(ko, " missed</button>") : '', "<button class=\"btn\" data-act=\"exStart\" data-id=\"seq\">In order</button><button class=\"btn\" data-act=\"exMiss\">\uD83D\uDCCC Image mistakes (").concat((expDoc().miss || []).length, ")</button>").concat(EXS.mode !== 'grid' ? '<button class="btn" data-act="exGrid">▦ All images</button>' : '', "</div></div></div>");
+    var inSet = function (e) { return EXS.set === 'all' || (e.set || 'photos') === EXS.set; };
+    var cnt = function (k) { return EXP.filter(function (e) { return inSet(e) && (k === 'all' || e.t === k); }).length; };
+    var scnt = function (k) { return k === 'all' ? EXP.length : EXP.filter(function (e) { return (e.set || 'photos') === k; }).length; };
+    var head = "<div class=\"page-h\"><h1>\uD83D\uDDBC Exam pictures</h1><p class=\"muted\">".concat(EXP.length, " images from the recaps, answered like at the oral: technique \u2192 segment \u2192 plane/window \u2192 description \u2192 diagnosis.</p></div>\n  <div class=\"card\"><div class=\"ex-chips\">").concat(Object.keys(EX_SETS).map(function (k) { return "<button class=\"chip".concat(EXS.set === k ? ' on' : '', "\" data-act=\"exSet\" data-id=\"").concat(k, "\"><b>").concat(EX_SETS[k], "</b> <span class=\"muted\">").concat(scnt(k), "</span></button>"); }).join(''), "</div><div class=\"ex-chips\">").concat(Object.keys(EX_T).filter(function (k) { return cnt(k); }).map(function (k) { return "<button class=\"chip".concat(EXS.topic === k ? ' on' : '', "\" data-act=\"exTopic\" data-id=\"").concat(k, "\">").concat(EX_T[k], " <span class=\"muted\">").concat(cnt(k), "</span></button>"); }).join(''), "</div>\n  <div class=\"ex-top\"><div class=\"small\"><span class=\"tag ok\">\u2713 ").concat(st.ok, " right</span> <span class=\"tag no\">\u2717 ").concat(st.ko, " missed</span> <span class=\"muted\">\u00B7 ").concat(EXP.length - st.done, " not done").concat(st.avg != null ? " \u00B7 average ".concat(st.avg, "%") : '', " ").concat(S.guest ? '· guest mode: not saved' : '· saved to your account', "</span></div>\n  <div class=\"row\"><button class=\"btn primary\" data-act=\"exStart\" data-id=\"all\">\u25B6 Quiz \u2013 random (").concat(L.length, ")</button>").concat(ko ? "<button class=\"btn\" data-act=\"exStart\" data-id=\"missed\">Redo the ".concat(ko, " missed</button>") : '', "<button class=\"btn\" data-act=\"exStart\" data-id=\"seq\">In order</button><button class=\"btn\" data-act=\"exMiss\">\uD83D\uDCCC Image mistakes (").concat((expDoc().miss || []).length, ")</button>").concat(EXS.mode !== 'grid' ? '<button class="btn" data-act="exGrid">▦ All images</button>' : '', "</div></div></div>");
     if (EXS.mode === 'miss') {
         var ms = expDoc().miss || [];
         return head + "<div class=\"card\"><h3>\uD83D\uDCCC Image mistakes (".concat(ms.length, ")</h3><p class=\"small muted\">Images you got wrong in the Final test (radiology + imaging). Remove one when you know it.</p>").concat(ms.length ? ms.map(function (x, k) { return fxMissCard(x, "<div class=\"row\" style=\"justify-content:space-between\"><span class=\"muted small\">".concat(new Date(x.date).toLocaleDateString(), "</span><button class=\"btn sm\" data-act=\"exMissDel\" data-id=\"").concat(k, "\">\u2713 I know it now \u2013 remove</button></div>")); }).join('') : '<p class="muted">No image mistakes saved yet.</p>', "</div>");
@@ -3151,12 +3158,12 @@ function vExpics() {
     if (EXS.mode === 'grid')
         return head + "<div class=\"ex-grid\">".concat(L.map(function (e) { var m = M[e.n]; return "<a href=\"#\" class=\"ex-th\" data-act=\"exOpen\" data-id=\"".concat(e.n, "\"><img loading=\"lazy\" src=\"").concat(base, "expics/").concat(e.img, "\" alt=\"\"><span class=\"ex-n\">").concat(e.n, "</span>").concat(m ? "<span class=\"ex-m ".concat(m.d === 1 ? 'ok' : 'no', "\">").concat(m.s != null ? m.s + '/5' : m.d === 1 ? '✓' : '✗', "</span>") : '', "</a>"); }).join(''), "</div>");
     var e = EXP.filter(function (x) { return x.n === EXS.order[EXS.i]; })[0];
-    var ref = { tech: h(e.tech), reg: h(e.reg), pl: h(e.pl), desc: e.s.filter(function (s) { return /doc notes/i.test(s.t); }).map(function (s) { return s.i.join(' · '); }).join('') || '—', dx: h(e.a) };
+    var ref = { tech: h(e.tech), reg: h(e.reg), pl: h(e.pl), desc: e.s.filter(function (s) { return /doc notes|key points/i.test(s.t); }).map(function (s) { return s.i.join(' · '); }).join('') || '—', dx: h(e.a) };
     var g = EXS.g, nG = EX_P.filter(function (p) { return g[p[0]] != null; }).length, sc = EX_P.filter(function (p) { return g[p[0]] === 1; }).length;
-    return head + "<div class=\"card ex-view\"><div class=\"row\" style=\"justify-content:space-between;align-items:center\"><b>Image ".concat(e.n, " <span class=\"muted small\">\u00B7 ").concat(EX_T[e.t], "</span></b><span class=\"muted small\" style=\"margin-left:12px\">").concat(EXS.i + 1, " / ").concat(EXS.order.length, "</span></div>\n  <div class=\"ex-img\"><img src=\"").concat(base, "expics/").concat(e.img, "\" alt=\"Exam picture ").concat(e.n, "\"></div>\n  ").concat(EXS.open ? "<div class=\"ex-ans\"><p class=\"small muted\">Compare with what you said and tick each point.</p>\n  <table class=\"tbl ex-tbl\">".concat(EX_P.map(function (_a) {
+    return head + "<div class=\"card ex-view\"><div class=\"row\" style=\"justify-content:space-between;align-items:center\"><b>Image ".concat(e.n, " <span class=\"muted small\">\u00B7 ").concat(EX_T[e.t] || '', "</span>").concat(e.claude && !e.ldk ? ' <span class="tag" title="Diagnosis written by Claude from the image – check with your notes">🤖 dx Claude</span>' : '', "</b><span class=\"muted small\" style=\"margin-left:12px\">").concat(EXS.i + 1, " / ").concat(EXS.order.length, "</span></div>\n  <div class=\"ex-img\"><img src=\"").concat(base, "expics/").concat(e.img, "\" alt=\"Exam picture ").concat(e.n, "\"></div>\n  ").concat(EXS.open ? "<div class=\"ex-ans\"><p class=\"small muted\">Compare with what you said and tick each point.</p>\n  <table class=\"tbl ex-tbl\">".concat(EX_P.map(function (_a) {
         var k = _a[0], lab = _a[1];
         return "<tr><th>".concat(lab, "</th><td>").concat(k === 'dx' ? "<b class=\"ex-dx\">".concat(ref[k], "</b>") : ref[k]).concat(k === 'desc' ? "<div class=\"muted small\">What we look at: ".concat(EX_LOOK[e.t], "</div>") : '', "</td><td class=\"ex-g\"><button class=\"btn sm").concat(g[k] === 1 ? ' primary' : '', "\" data-act=\"exG\" data-id=\"").concat(k, ":1\">\u2713</button><button class=\"btn sm").concat(g[k] === 0 ? ' bad' : '', "\" data-act=\"exG\" data-id=\"").concat(k, ":0\">\u2717</button></td></tr>");
-    }).join(''), "</table>\n  ").concat(e.s.filter(function (s) { return !/doc notes/i.test(s.t); }).map(function (s) { return "<div class=\"ex-sec\"><b>".concat(h(s.t), "</b><ul>").concat(s.i.map(function (x) { return "<li>".concat(x, "</li>"); }).join(''), "</ul></div>"); }).join(''), "\n  <div class=\"row center\" style=\"margin-top:10px;gap:14px;align-items:center\"><span class=\"small\">Score: <b>").concat(sc, " / 5</b></span><button class=\"btn primary\" data-act=\"exSave\" ").concat(nG === 5 ? '' : 'disabled', ">").concat(nG === 5 ? 'Save & next →' : "Tick all 5 points (".concat(nG, "/5)"), "</button></div></div>")
+    }).join(''), "</table>\n  ").concat(e.s.filter(function (s) { return !/doc notes|key points/i.test(s.t); }).map(function (s) { return "<div class=\"ex-sec\"><b>".concat(h(s.t), "</b><ul>").concat(s.i.map(function (x) { return "<li>".concat(x, "</li>"); }).join(''), "</ul></div>"); }).join(''), "\n  <div class=\"row center\" style=\"margin-top:10px;gap:14px;align-items:center\"><span class=\"small\">Score: <b>").concat(sc, " / 5</b></span><button class=\"btn primary\" data-act=\"exSave\" ").concat(nG === 5 ? '' : 'disabled', ">").concat(nG === 5 ? 'Save & next →' : "Tick all 5 points (".concat(nG, "/5)"), "</button></div></div>")
         : "<div class=\"ex-steps\">".concat(EX_P.map(function (_a, i) {
             var k = _a[0], lab = _a[1];
             return "<span>".concat(i + 1, ". ").concat(lab, "</span>");
@@ -3167,6 +3174,11 @@ function expAct(act, id) {
     var go1 = function () { EXS.open = false; EXS.g = {}; };
     if (act === 'exTopic') {
         EXS.topic = id;
+        EXS.mode = 'grid';
+    }
+    else if (act === 'exSet') {
+        EXS.set = id;
+        EXS.topic = 'all';
         EXS.mode = 'grid';
     }
     else if (act === 'exStart') {
@@ -3752,9 +3764,10 @@ function save(doc) {
 /* ---------------- boot ---------------- */
 function isClaude() { return !!(window.claude && typeof window.claude.use === 'function'); }
 var MODULES = [
-    { id: 'm1', title: 'Orthopaedics – Radiology – Nephrology – Urology', subjects: [['radiology', 'Radiology', 'R'], ['ortho', 'Orthopaedics & traumatology', 'O'], ['nephro', 'Nephrology', 'N'], ['uro', 'Urology', 'U']] },
-    { id: 'm2', title: 'Ophthalmology – Endocrinology – Diabetes – Haematology – Occupational medicine', subjects: [['ophtha', 'Ophthalmology', 'Oph'], ['endo', 'Endocrinology', 'En'], ['diab', 'Diabetes & nutrition', 'Di'], ['hemato', 'Haematology', 'H'], ['occup', 'Occupational medicine', 'Oc']] },
-    { id: 'm0', title: 'General surgery module', subjects: [['surgery', 'General Surgery', '✚']] }
+    { id: 'm3', status: 'current', title: 'Endocrinology – Diabetes – Haematology', subjects: [['endo', 'Endocrinology', 'En'], ['diab', 'Diabetes & nutrition', 'Di'], ['hemato', 'Haematology', 'H']] },
+    { id: 'm1', status: 'done', title: 'Radiology', subjects: [['radiology', 'Radiology', 'R']] },
+    { id: 'm0', status: 'done', title: 'General surgery', subjects: [['surgery', 'General Surgery', '✚']] },
+    { id: 'mx', status: 'other', title: 'Other subjects', subjects: [['ophtha', 'Ophthalmology', 'Oph']] }
 ];
 var SUBJ = { surgery: { title: 'General Surgery', base: 'data/', atlas: true, book: 'Surgery for Students' }, radiology: { title: 'Radiology', base: 'data/radiology/', atlas: true, most: true, book: 'Radiology for Medical Students, vol. I (S. Dudea)' }, ophtha: { title: 'Ophthalmology', base: 'data/ophtha/', book: 'Ophthalmology – new book 2025 (annotated photos)' }, endo: { title: 'Endocrinology', base: 'data/endo/', atlas: true, book: 'Introduction to Endocrinology (I. R. Ilie, Springer 2020)' }, diab: { title: 'Diabetes & nutrition', base: 'data/diab/', book: 'Diabetes, nutrition & metabolic diseases – course book 2025 (scanned)' } };
 function getSubj() { try {
@@ -3813,8 +3826,16 @@ function switchSubject(id) {
     $('#main').innerHTML = '<div class="card"><p class="muted">Loading ' + h(SUBJ[id].title) + '…</p></div>';
     loadCore(id).then(function () { applySubject(); FC = null; MOST = null; FX = null; EXP = null; EXS.mode = 'grid'; LTAB = 'overview'; ADM.data = null; renderShell(); go('dash'); }).catch(function () { return toast('Could not load this subject – check your connection.'); });
 }
-function vModules() {
-    return "<div class=\"page-h\"><h1>Modules & subjects</h1><p class=\"muted\">Pick the subject you want to study. Progress is saved separately for each subject.</p></div>\n  ".concat(MODULES.map(function (m) { return "<div class=\"card\"><h3>".concat(h(m.title), "</h3><div class=\"cards\">").concat(m.subjects.map(function (x) { return "<a href=\"#\" class=\"card lc".concat(SUBJ[x[0]] ? '' : ' soon', "\" data-act=\"subject\" data-id=\"").concat(x[0], "\"><span class=\"lic\">").concat(h(x[2]), "</span><b>").concat(h(x[1]), "</b><span class=\"muted small\">").concat(SUBJ[x[0]] ? (x[0] === APP.subj ? 'Current subject' : 'Open') : 'Coming soon', "</span></a>"); }).join(''), "</div></div>"); }).join(''));
+function vModules() { return vHome(); }
+function homeStats(id) { var at = (S.allAttempts || S.attempts || []).filter(function (x) { return subjOf(x) === id; }); var n = at.length; var avg = n ? Math.round(at.reduce(function (t, x) { return t + (x.total ? 100 * x.score / x.total : 0); }, 0) / n) : null; return { n: n, avg: avg }; }
+function vHome() {
+    var nm = S.user && S.user.displayName ? S.user.displayName.split(' ')[0] : '';
+    var tag = { current: '<span class="pill cur">Current module</span>', done: '<span class="pill done">Exam done ✓</span>', other: '' };
+    var card = function (x) {
+        var ok = !!SUBJ[x[0]], st = ok ? homeStats(x[0]) : null;
+        return "<a href=\"#\" class=\"card lc hc".concat(ok ? '' : ' soon').concat(x[0] === APP.subj ? ' here' : '', "\" data-act=\"subject\" data-id=\"").concat(x[0], "\"><span class=\"lic\">").concat(h(x[2]), "</span><b>").concat(h(x[1]), "</b><span class=\"muted small\">").concat(!ok ? 'Coming soon – send the course documents' : x[0] === APP.subj ? 'Open (last studied)' : 'Open').concat(st && st.n ? ' · ' + st.n + ' MCQ sets' + (st.avg != null ? ' · avg ' + st.avg + '%' : '') : '', "</span></a>");
+    };
+    return "<div class=\"page-h\"><h1>".concat(nm ? 'Hi ' + h(nm) + ' 👋' : 'Welcome 👋', "</h1><p class=\"muted\">Medical Study Platform \u00B7 UMF Cluj. Pick a subject \u2013 progress is saved separately for each one.</p></div>\n  <div class=\"row\" style=\"margin-bottom:12px\"><button class=\"btn primary\" data-act=\"nav\" data-id=\"dash\">Continue: ").concat(h(SUBJ[APP.subj].title), " \u2192</button></div>\n  ").concat(MODULES.map(function (m) { return "<div class=\"card".concat(m.status === 'current' ? ' modcur' : '', "\"><h3>").concat(h(m.title), " ").concat(tag[m.status] || '', "</h3><div class=\"cards\">").concat(m.subjects.map(card).join(''), "</div></div>"); }).join(''));
 }
 function boot() {
     applyTheme();
@@ -3891,7 +3912,7 @@ function bootWeb() {
 function showLogin() {
     $('#shell').className = 'hidden';
     $('#login').className = '';
-    $('#login').innerHTML = "<div class=\"login-card\">\n    <div class=\"logo\">\u271A</div><h1>Medical Study Platform</h1><p class=\"muted\">General Surgery \u00B7 Radiology \u00B7 lessons, MCQs from old exams, flashcards, clinical cases</p>\n    ".concat(APP.fbReady ? "<form id=\"emailF\" class=\"left\">\n      <div class=\"tabs2\"><a href=\"#\" class=\"".concat(LOGIN_MODE === 'in' ? 'on' : '', "\" data-act=\"lmode\" data-id=\"in\">Sign in</a><a href=\"#\" class=\"").concat(LOGIN_MODE === 'up' ? 'on' : '', "\" data-act=\"lmode\" data-id=\"up\">Create account</a></div>\n      <input id=\"lEmail\" class=\"inp\" type=\"email\" placeholder=\"E-mail\" autocomplete=\"email\" autocapitalize=\"off\" required>\n      ").concat(LOGIN_MODE !== 'reset' ? "<input id=\"lPass\" class=\"inp\" type=\"password\" placeholder=\"Password".concat(LOGIN_MODE === 'up' ? ' (min. 6 characters)' : '', "\" autocomplete=\"").concat(LOGIN_MODE === 'up' ? 'new-password' : 'current-password', "\" required>") : '', "\n      ").concat(LOGIN_MODE === 'up' ? '<input id="lPass2" class="inp" type="password" placeholder="Repeat password" autocomplete="new-password" required>' : '', "\n      <div id=\"lErr\" class=\"small lerr\"></div>\n      <button class=\"btn primary wide\" type=\"submit\">").concat(LOGIN_MODE === 'up' ? 'Create my account' : LOGIN_MODE === 'reset' ? 'Send reset e-mail' : 'Sign in', "</button>\n      <p class=\"small center\">").concat(LOGIN_MODE === 'reset' ? '<a href="#" data-act="lmode" data-id="in">Back to sign in</a>' : '<a href="#" data-act="lmode" data-id="reset">Forgot password?</a>', "</p></form>\n    <p class=\"small muted\">Your progress, grades and mistakes are saved to your account and follow you on every device. The site creator can see your progress and results to help the group.</p>\n    <div class=\"or\"><span>or</span></div>\n    <button class=\"btn wide\" data-act=\"google\">Continue with Google</button>") : '<p class="small muted">Accounts are not configured yet on this copy of the site.</p>', "\n    <div class=\"or\"><span>or</span></div>\n    <button class=\"btn wide\" data-act=\"guest\">Continue as guest</button>\n    <p class=\"small muted\">Guest mode: everything works, but nothing is saved when you close the page.</p></div>");
+    $('#login').innerHTML = "<div class=\"login-card\">\n    <div class=\"logo\">\u25CE</div><h1>MedStudy</h1><p class=\"muted\">Medical study platform \u00B7 UMF Cluj \u2013 lessons, MCQs from old exams, flashcards, clinical cases, image atlas</p>\n    ".concat(APP.fbReady ? "<form id=\"emailF\" class=\"left\">\n      <div class=\"tabs2\"><a href=\"#\" class=\"".concat(LOGIN_MODE === 'in' ? 'on' : '', "\" data-act=\"lmode\" data-id=\"in\">Sign in</a><a href=\"#\" class=\"").concat(LOGIN_MODE === 'up' ? 'on' : '', "\" data-act=\"lmode\" data-id=\"up\">Create account</a></div>\n      <input id=\"lEmail\" class=\"inp\" type=\"email\" placeholder=\"E-mail\" autocomplete=\"email\" autocapitalize=\"off\" required>\n      ").concat(LOGIN_MODE !== 'reset' ? "<input id=\"lPass\" class=\"inp\" type=\"password\" placeholder=\"Password".concat(LOGIN_MODE === 'up' ? ' (min. 6 characters)' : '', "\" autocomplete=\"").concat(LOGIN_MODE === 'up' ? 'new-password' : 'current-password', "\" required>") : '', "\n      ").concat(LOGIN_MODE === 'up' ? '<input id="lPass2" class="inp" type="password" placeholder="Repeat password" autocomplete="new-password" required>' : '', "\n      <div id=\"lErr\" class=\"small lerr\"></div>\n      <button class=\"btn primary wide\" type=\"submit\">").concat(LOGIN_MODE === 'up' ? 'Create my account' : LOGIN_MODE === 'reset' ? 'Send reset e-mail' : 'Sign in', "</button>\n      <p class=\"small center\">").concat(LOGIN_MODE === 'reset' ? '<a href="#" data-act="lmode" data-id="in">Back to sign in</a>' : '<a href="#" data-act="lmode" data-id="reset">Forgot password?</a>', "</p></form>\n    <p class=\"small muted\">Your progress, grades and mistakes are saved to your account and follow you on every device. The site creator can see your progress and results to help the group.</p>\n    <div class=\"or\"><span>or</span></div>\n    <button class=\"btn wide\" data-act=\"google\">Continue with Google</button>") : '<p class="small muted">Accounts are not configured yet on this copy of the site.</p>', "\n    <div class=\"or\"><span>or</span></div>\n    <button class=\"btn wide\" data-act=\"guest\">Continue as guest</button>\n    <p class=\"small muted\">Guest mode: everything works, but nothing is saved when you close the page.</p></div>");
 }
 var LOGIN_MODE = 'in';
 var AUTH_ERR = { 'auth/email-already-in-use': 'An account already exists with this e-mail – use "Sign in".', 'auth/invalid-email': 'This e-mail address is not valid.',
@@ -4356,19 +4377,24 @@ function adminUsage(list) {
 }
 /* ---------------- shell & routing ---------------- */
 var NAV = [['dash', 'Dashboard', '◉'], ['lessons', 'Lessons', '▤'], ['gallery', 'Mind maps & drawings', '✎'], ['flash', 'Flashcards', '❏'], ['practice', 'Lecture MCQs', '✓'],
-    ['mock', 'Mock exam', '◷'], ['final', 'Final test', '★'], ['papers', 'Past papers', '▦'], ['most', 'Most asked', '🔥'], ['expics', 'Exam pictures', '🖼'], ['drill', 'Image drill', '🎯'], ['history', 'My exams', '📋'], ['cases', 'Clinical cases', '✚'], ['osce5', 'OSCE station 5 (diagnosis & treatment)', '⚕'], ['mistakes', 'My mistakes', '↺'], ['plan', 'Study planner', '▣'], ['atlas', 'Visual atlas', '◐']];
+    ['mock', 'Mock exam', '◷'], ['final', 'Final test', '★'], ['papers', 'Past papers', '▦'], ['most', 'Most asked', '🔥'], ['expics', 'Exam pictures', '🖼'], ['drill', 'Image drill', '🎯'], ['history', 'My exams', '📋'], ['cases', 'Clinical cases', '✚'], ['osce5', 'OSCE station 5 (diagnosis & treatment)', '⚕'], ['mistakes', 'My mistakes', '↺'], ['plan', 'Study planner', '▣'], ['atlas', 'Visual atlas', '◐'], ['home', 'Home', '⌂']];
+var NAV_G = [['', ['dash']], ['Study', ['lessons', 'gallery', 'flash', 'atlas']], ['Practise', ['practice', 'most', 'mock', 'final', 'papers', 'expics', 'drill', 'cases', 'osce5']], ['My progress', ['history', 'mistakes', 'plan', 'admin']]];
 function renderShell() {
     $('#login').className = 'hidden';
     $('#shell').className = '';
-    var ttl = SUBJ[APP.subj].title, parts = ttl.split(' ');
-    $('.brand').innerHTML = (APP.subj === 'surgery' ? '✚ ' : '◎ ') + h(parts.length > 1 ? parts[0] + ' ' : '') + '<span>' + h(parts.length > 1 ? parts.slice(1).join(' ') : parts[0]) + '</span>';
+    var ttl = SUBJ[APP.subj].title;
+    $('.brand').innerHTML = '<a href="#home" data-nav="home" class="brand-a">◎ Med<span>Study</span></a><div class="brand-sub">' + h(ttl) + '</div>';
     if ($('#topTitle'))
         $('#topTitle').textContent = ttl;
     try {
-        document.title = ttl + ' – Study Platform';
+        document.title = ttl + ' – MedStudy';
     }
     catch (e) { }
-    $('#nav').innerHTML = "<a href=\"#modules\" class=\"nav-a subj".concat(VIEW.name === 'modules' ? ' on' : '', "\" data-nav=\"modules\"><span class=\"ni\">\u21C4</span>Modules & subjects</a>") + (isAdmin() ? NAV.concat([['admin', 'Students (admin)', '♛']]) : NAV).filter(function (n) { return (n[0] !== 'cases' || APP.core.cases.length) && (n[0] !== 'atlas' || SUBJ[APP.subj].atlas) && (n[0] !== 'most' || SUBJ[APP.subj].most) && (n[0] !== 'expics' || SUBJ[APP.subj].most) && (n[0] !== 'drill' || SUBJ[APP.subj].most) && (n[0] !== 'osce5' || APP.core.cases.some(function (c) { return c.s5 && c.s5.length; })); }).map(function (n) { return "<a href=\"#".concat(n[0], "\" class=\"nav-a").concat(VIEW.name === n[0] ? ' on' : '', "\" data-nav=\"").concat(n[0], "\"><span class=\"ni\">").concat(n[2], "</span>").concat(n[1], "</a>"); }).join('') +
+    var all = isAdmin() ? NAV.concat([['admin', 'Students (admin)', '♛']]) : NAV;
+    var okN = function (n) { return (n[0] !== 'cases' || APP.core.cases.length) && (n[0] !== 'atlas' || SUBJ[APP.subj].atlas) && (n[0] !== 'most' || SUBJ[APP.subj].most) && (n[0] !== 'expics' || SUBJ[APP.subj].most) && (n[0] !== 'drill' || SUBJ[APP.subj].most) && (n[0] !== 'osce5' || APP.core.cases.some(function (c) { return c.s5 && c.s5.length; })); };
+    var link = function (n) { return "<a href=\"#".concat(n[0], "\" class=\"nav-a").concat(VIEW.name === n[0] ? ' on' : '', "\" data-nav=\"").concat(n[0], "\"><span class=\"ni\">").concat(n[2], "</span>").concat(n[1], "</a>"); };
+    $('#nav').innerHTML = "<a href=\"#home\" class=\"nav-a subj".concat(VIEW.name === 'home' || VIEW.name === 'modules' ? ' on' : '', "\" data-nav=\"home\"><span class=\"ni\">\u2302</span>Home \u00B7 all subjects</a>") +
+        NAV_G.map(function (g) { var items = g[1].map(function (id) { return all.filter(function (n) { return n[0] === id; })[0]; }).filter(function (n) { return n && okN(n); }); return items.length ? (g[0] ? "<div class=\"nav-g\">".concat(g[0], "</div>") : '') + items.map(link).join('') : ''; }).join('') +
         "<div class=\"nav-foot\"><div class=\"save-pill ".concat(STORE ? STORE.mode : '', "\">").concat(h(STORE ? STORE.label : ''), "</div>\n    <button class=\"btn sm\" data-act=\"theme\">\u25D0 Light / dark</button>").concat(S.mode === 'web' ? '<button class="btn sm" data-act="logout">' + (S.guest ? 'Exit guest mode' : 'Sign out') + '</button>' : '', "</div>");
     $('#tutorBtn').style.display = AI ? '' : 'none';
 }
@@ -4382,7 +4408,7 @@ function go(name, arg) { track('v:' + name); if (name === 'lesson' && arg)
     }
 } render(); }
 function route() {
-    var n = (location.hash || '#dash').slice(1);
+    var n = (location.hash || '#home').slice(1);
     var known = NAV.some(function (x) { return x[0] === n; }) || n === 'run' || n === 'review' || n === 'lesson' || n === 'case' || n === 'help' || n === 'modules' || (n === 'admin' && isAdmin());
     VIEW = { name: known && n !== 'run' && n !== 'review' && n !== 'case' && n !== 'lesson' ? n : 'dash', arg: null };
     track('v:' + VIEW.name);
@@ -4393,7 +4419,7 @@ function render() {
         return;
     document.querySelectorAll('.nav-a').forEach(function (a) { return a.className = 'nav-a' + (a.getAttribute('data-nav') === VIEW.name ? ' on' : ''); });
     $('#side').className = '';
-    var fn = { dash: vDash, lessons: vLessons, lesson: vLesson, gallery: vGallery, flash: vFlash, practice: vPractice, run: vRun, review: vReview, mock: vMock, final: vFinal, papers: vPapers, cases: function () { CXT = 'ix'; return vCases(); }, case: vCase, mistakes: vMistakes, plan: vPlan, atlas: vAtlasAny, osce5: vOsce5, most: vMost, expics: vExpics, drill: vDrill, history: vHistory, exview: vExView, help: vHelp, admin: vAdmin, modules: vModules }[VIEW.name] || vDash;
+    var fn = { dash: vDash, lessons: vLessons, lesson: vLesson, gallery: vGallery, flash: vFlash, practice: vPractice, run: vRun, review: vReview, mock: vMock, final: vFinal, papers: vPapers, cases: function () { CXT = 'ix'; return vCases(); }, case: vCase, mistakes: vMistakes, plan: vPlan, atlas: vAtlasAny, osce5: vOsce5, most: vMost, expics: vExpics, drill: vDrill, history: vHistory, exview: vExView, help: vHelp, admin: vAdmin, modules: vModules, home: vHome }[VIEW.name] || vDash;
     $('#main').innerHTML = fn(VIEW.arg);
     $('#main').scrollTop = 0;
     window.scrollTo(0, 0);
